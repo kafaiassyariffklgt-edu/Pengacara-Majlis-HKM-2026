@@ -24,6 +24,12 @@ Butang terapung di kiri bawah memulakan atau menghentikan **Auto-skrol** tanpa p
 
 Laju auto-skrol ditetapkan dalam **piksel sesaat (px/s)**, bukan slider tanpa unit. Nilai lalai ialah **36 px/s**; nota di sebelahnya menunjukkan anggaran masa untuk satu skrin, contohnya `≈ 28 s / skrin`. Laju ini disimpan dalam pelayar. Jika butang ditekan ketika sudah di penghujung halaman, skrol bermula semula dari atas. Skrol berhenti sendiri apabila sampai ke penghujung.
 
+## Pratonton pautan WhatsApp / Telegram
+
+Apabila pautan GitHub Pages dikongsi, kad pratonton menggunakan **`aset/og-qr-2026.png`** — kad 1200×630 dengan kepala surat sekolah, tajuk majlis dan kod QR rasmi yang membuka laman yang sama. Meta `og:` dan `twitter:` dalam `index.html` menyediakan tajuk, keterangan dan imej tersebut.
+
+WhatsApp dan Telegram menyimpan cache pratonton lama. Jika kad lama masih muncul selepas pautan dikemas kini, kongsi pautan dengan parameter baharu seperti `?v=2`, atau gunakan **@WebpageBot** dalam Telegram untuk menyegarkan cache. Jika nama repo atau domain bertukar, kemas kini tiga URL mutlak dalam meta `og:url`, `og:image` dan `twitter:image`.
+
 ## Muat turun / eksport
 
 Pilih format pada menu lungsur **Muat turun**:
@@ -56,11 +62,13 @@ Butang bulat di kanan bawah menyembunyikan atau membuka senarai item. Pilihan in
 ```
 index.html              halaman modular untuk pembangunan
 Skrip-Pengacara.html    fail tunggal untuk majlis
+QR_Skrip_Pengacara_Majlis_HKM_2026.png  poster QR rasmi (sumber kad pratonton)
+QR_Skrip_Pengacara_Majlis_HKM_2026.pdf  versi cetak poster QR
 css/
   tokens.css            warna, saiz dan jarak
   base.css              asas dokumen dan susun atur
   komponen.css          kad, alat, senarai dan blok skrip
-  cetak.css             gaya cetak item semasa
+  cetak.css             gaya cetak A4 untuk Ctrl+P dan PDF
 js/
   app.js                pintu masuk: navigasi, carian, keadaan
   store.js              localStorage dan keadaan aplikasi
@@ -73,7 +81,7 @@ data/
   skrip.js              dijana daripada skrip.json
   skrip-pengacara-2026.pdf  PDF A4 siap sedia
   pdf.js                PDF yang dibenamkan untuk fail tunggal
-aset/                   logo dan favicon
+aset/                   logo, favicon dan kad pratonton og-qr-2026.png
 bina-data.mjs           jana data/skrip.js
 bina-pdf.mjs            jana PDF A4 dan data/pdf.js
 bina-satu-fail.mjs      gabungkan semuanya menjadi Skrip-Pengacara.html
