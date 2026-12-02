@@ -35,7 +35,8 @@
         sisi: baca('sisi', true),
         penuh: baca('penuh', false),
         bersih: baca('bersih', false),
-        alat: baca('alat', true)
+        alat: baca('alat', true),
+        laju: baca('laju', 36)
       };
 
       if (!Number.isInteger(state.i) || state.i < 0 || state.i >= jumlahItem) state.i = 0;
@@ -46,6 +47,11 @@
       if (typeof state.penuh !== 'boolean') state.penuh = false;
       if (typeof state.bersih !== 'boolean') state.bersih = false;
       if (typeof state.alat !== 'boolean') state.alat = true;
+      if (typeof state.laju !== 'number' || !isFinite(state.laju) || state.laju < 4 || state.laju > 240) {
+        state.laju = 36;
+      } else {
+        state.laju = Math.round(state.laju);
+      }
 
       this.state = state;
       return state;
@@ -81,6 +87,10 @@
 
     simpanAlat: function (buka) {
       tulis('alat', !!buka);
+    },
+
+    simpanLaju: function (px) {
+      tulis('laju', Math.round(px));
     },
 
     buangUbah: function (id) {

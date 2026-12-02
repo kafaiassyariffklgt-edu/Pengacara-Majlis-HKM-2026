@@ -9,11 +9,15 @@ if errorlevel 1 (
   exit /b 1
 )
 
-echo [1/2] Menjana data/skrip.js...
+echo [1/3] Menjana data/skrip.js...
 node bina-data.mjs
 if errorlevel 1 (pause & exit /b 1)
 
-echo [2/2] Menggabungkan menjadi Skrip-Pengacara.html...
+echo [2/3] Menjana PDF A4 siap sedia...
+node bina-pdf.mjs
+if errorlevel 1 (pause & exit /b 1)
+
+echo [3/3] Menggabungkan menjadi Skrip-Pengacara.html...
 node bina-satu-fail.mjs
 if errorlevel 1 (pause & exit /b 1)
 

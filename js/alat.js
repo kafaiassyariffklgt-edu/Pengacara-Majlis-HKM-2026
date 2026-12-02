@@ -27,22 +27,53 @@
     return { zoom: zoom };
   }
 
+  var LAJU_MIN = 4;
+  var LAJU_MAX = 240;
+  var LAJU_SANDARAN = 36;
+
   function initSkrol(pilihan) {
     var butang = pilihan.butang;
     var terapung = pilihan.terapung;
     var laju = pilihan.laju;
+    var nota = pilihan.nota;
     var aktif = false;
+    var asalSkrol = null;
+
+    if (laju) {
+      var awal = Number(pilihan.nilai);
+      if (!isFinite(awal) || awal < LAJU_MIN || awal > LAJU_MAX) awal = LAJU_SANDARAN;
+      laju.value = Math.round(awal);
+    }
+
+    function bacaLaju() {
+      var px = laju ? Number(laju.value) : LAJU_SANDARAN;
+      if (!isFinite(px) || px <= 0) px = LAJU_SANDARAN;
+      return Math.min(LAJU_MAX, Math.max(LAJU_MIN, px));
+    }
+
+    function paparNota() {
+      var px = bacaLaju();
+      if (nota) {
+        nota.textContent = '≈ ' + Math.max(1, Math.round((root.innerHeight || 1) / px)) + ' s / skrin';
+      }
+      if (terapung) {
+        var label = aktif ? 'Hentikan auto-skrol' : 'Mulakan auto-skrol';
+        var pc = Math.round(px) + ' px/s';
+        terapung.setAttribute('aria-label', label + ' (' + pc + ')');
+        terapung.title = label + ' (' + pc + ')';
+      }
+    }
 
     function loop(ts) {
       if (!aktif) return;
       var el = document.scrollingElement || document.documentElement;
       var max = el.scrollHeight - root.innerHeight;
-      if (el.scrollTop >= max - 1) {
+      if (max <= 0 || el.scrollTop >= max - 1) {
         setAktif(false);
         return;
       }
-      var v = +laju.value * 12;
-      el.scrollTop = Math.min(max, el.scrollTop + v * (ts - last) / 1000);
+      var dt = Math.min(100, Math.max(0, ts - last));
+      el.scrollTop = Math.min(max, el.scrollTop + bacaLaju() * dt / 1000);
       last = ts;
       raf = root.requestAnimationFrame(loop);
     }
@@ -53,21 +84,34 @@
         butang.textContent = aktif ? 'Henti skrol' : 'Auto-skrol';
       }
       if (terapung) {
-        var label = aktif ? 'Hentikan auto-skrol' : 'Mulakan auto-skrol';
         terapung.setAttribute('aria-pressed', aktif ? 'true' : 'false');
-        terapung.setAttribute('aria-label', label);
-        terapung.title = label;
       }
+      paparNota();
     }
 
     function setAktif(on) {
-      aktif = !!on;
+      on = !!on;
+      if (on === aktif) {
+        papar();
+        return;
+      }
+      aktif = on;
+      var html = document.documentElement;
       if (aktif) {
+        asalSkrol = html.style.scrollBehavior;
+        html.style.scrollBehavior = 'auto';
+        var el = document.scrollingElement || document.documentElement;
+        var max = el.scrollHeight - root.innerHeight;
+        if (max > 0 && el.scrollTop >= max - 1) el.scrollTop = 0;
         last = performance.now();
         raf = root.requestAnimationFrame(loop);
       } else {
         root.cancelAnimationFrame(raf);
         raf = null;
+        if (asalSkrol != null) {
+          html.style.scrollBehavior = asalSkrol;
+          asalSkrol = null;
+        }
       }
       papar();
     }
@@ -78,6 +122,17 @@
 
     if (butang) butang.onclick = tukar;
     if (terapung) terapung.onclick = tukar;
+    if (laju) {
+      laju.addEventListener('input', function () {
+        paparNota();
+        if (pilihan.onSimpan) pilihan.onSimpan(bacaLaju());
+      });
+      laju.addEventListener('change', function () {
+        laju.value = bacaLaju();
+        paparNota();
+      });
+    }
+    root.addEventListener('resize', paparNota);
     papar();
 
     return {

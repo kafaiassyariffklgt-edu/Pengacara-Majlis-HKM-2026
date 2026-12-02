@@ -18,6 +18,7 @@ const JS = [
   'js/render.js',
   'js/alat.js',
   'js/edit.js',
+  'data/pdf.js',
   'js/eksport.js',
   'js/app.js'
 ];

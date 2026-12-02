@@ -1,4 +1,4 @@
-/* cetak.css — hanya digunakan apabila pengguna menekan butang Cetak. */
+/* cetak.css — gaya A4 untuk cetakan pelayar (Ctrl+P) dan penjanaan PDF semasa bina. */
 @page{
   size:A4;
   margin:18mm 16mm 20mm;

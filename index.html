@@ -32,7 +32,7 @@
 <section class="hero">
   <p class="eyebrow" id="meta">Majlis</p>
   <h1>Skrip pengacara, <span class="aksen">tersusun rapi.</span></h1>
-  <p class="sub">Satu skrip untuk MC1 dan MC2. Baca, tapis, suntik dan cetak tanpa log masuk.</p>
+  <p class="sub">Satu skrip untuk MC1 dan MC2. Baca, tapis, sunting dan muat turun tanpa log masuk.</p>
 </section>
 
 <section class="alat card" id="alat" aria-label="Alat skrip">
@@ -48,9 +48,13 @@
   <div class="kumpulan" role="group" aria-label="Saiz teks">
     <button id="z-" class="seg" aria-label="Kecilkan teks">A−</button><span id="z-n" class="zn">100%</span><button id="z+" class="seg" aria-label="Besarkan teks">A+</button>
   </div>
-  <div class="kumpulan">
+  <div class="kumpulan kumpulan-laju">
     <button id="skrol" class="seg" aria-pressed="false">Auto-skrol</button>
-    <input id="laju" type="range" min="1" max="10" value="3" aria-label="Kelajuan skrol">
+    <label class="laju" for="laju">Laju
+      <input id="laju" type="number" min="4" max="240" step="1" value="36" inputmode="numeric" aria-label="Laju auto-skrol dalam piksel sesaat" aria-describedby="laju-nota">
+      <span class="unit" aria-hidden="true">px/s</span>
+    </label>
+    <output id="laju-nota" class="laju-nota" for="laju">≈ 28 s / skrin</output>
   </div>
   <button id="edit" class="seg" aria-pressed="false">Sunting</button>
   <button id="reset" class="seg">Set semula item</button>
@@ -63,7 +67,6 @@
     </select>
     <button id="muat" class="seg">Muat turun</button>
   </div>
-  <button id="cetak" class="seg">Cetak</button>
 </section>
 
 <div class="susun">
@@ -91,6 +94,7 @@
 <script src="js/render.js"></script>
 <script src="js/alat.js"></script>
 <script src="js/edit.js"></script>
+<script src="data/pdf.js"></script>
 <script src="js/eksport.js"></script>
 <script src="js/app.js"></script>
 <!-- /BINA:js -->

@@ -20,7 +20,9 @@ Dua mod tambahan ada dalam kotak alat:
 
 Butang hamburger (tiga garisan) di kanan bawah membuka atau menyembunyikan kotak alat ini pada bila-bila masa. Butang bulat di atasnya pula menyembunyikan senarai item. Kedua-dua pilihan disimpan dalam pelayar.
 
-Butang terapung di kiri bawah memulakan atau menghentikan **Auto-skrol** tanpa perlu membuka kotak alat, termasuk dalam Clean Mode. Kelajuan skrol masih boleh dilaraskan melalui slider dalam kotak alat. Skrol berhenti sendiri apabila sampai ke penghujung halaman.
+Butang terapung di kiri bawah memulakan atau menghentikan **Auto-skrol** tanpa perlu membuka kotak alat, termasuk dalam Clean Mode.
+
+Laju auto-skrol ditetapkan dalam **piksel sesaat (px/s)**, bukan slider tanpa unit. Nilai lalai ialah **36 px/s**; nota di sebelahnya menunjukkan anggaran masa untuk satu skrin, contohnya `≈ 28 s / skrin`. Laju ini disimpan dalam pelayar. Jika butang ditekan ketika sudah di penghujung halaman, skrol bermula semula dari atas. Skrol berhenti sendiri apabila sampai ke penghujung.
 
 ## Muat turun / eksport
 
@@ -29,13 +31,13 @@ Pilih format pada menu lungsur **Muat turun**:
 | Format | Keterangan |
 |---|---|
 | **Word (.docx)** | Semua item lengkap, A4, nombor halaman `Halaman X daripada Y`, sedia untuk disunting dalam Microsoft Word. |
-| **PDF (.pdf)** | Membuka tetingkap cetak A4 yang bersih dengan nombor halaman. Pilih **Save as PDF** (atau “Simpan sebagai PDF”) dalam dialog cetak. |
+| **PDF (.pdf)** | Memuat turun fail PDF A4 43 halaman dengan nombor halaman secara terus. Tiada dialog cetak atau carian printer dibuka. |
 | **Teks (.txt)** | Teks penuh semua item, mudah dibaca atau dihantar melalui WhatsApp. |
 | **Markdown (.md)** | Sesuai untuk Notion, Obsidian, GitHub atau penyunting Markdown lain. |
 
-Butang **Cetak** mencetak item yang sedang dibaca sahaja. Untuk salinan penuh, gunakan **Muat turun → PDF**.
+Tiada butang **Cetak** lagi. Semua eksport ialah muat turun fail.
 
-Eksport DOCX dan PDF mengambil kira suntingan yang dibuat melalui butang **Sunting**.
+PDF dijana semasa proses bina daripada `data/skrip.json`; ia tidak termasuk suntingan yang dibuat kemudian melalui butang **Sunting**. Untuk versi yang mengambil kira suntingan, pilih **Word (.docx)**. Eksport DOCX, TXT dan Markdown sentiasa menggunakan kandungan semasa.
 
 ## Masa dan senarai item
 
@@ -69,12 +71,15 @@ js/
 data/
   skrip.json            sumber skrip yang boleh disunting
   skrip.js              dijana daripada skrip.json
+  skrip-pengacara-2026.pdf  PDF A4 siap sedia
+  pdf.js                PDF yang dibenamkan untuk fail tunggal
 aset/                   logo dan favicon
 bina-data.mjs           jana data/skrip.js
+bina-pdf.mjs            jana PDF A4 dan data/pdf.js
 bina-satu-fail.mjs      gabungkan semuanya menjadi Skrip-Pengacara.html
 serve.mjs               pelayan ujian tempatan sahaja
 start.bat               buka pelayan + pelayar
-bina.bat                bina data + fail tunggal
+bina.bat                bina data + PDF + fail tunggal
 ```
 
 ## Sunting skrip
@@ -89,10 +94,13 @@ atau:
 
 ```bat
 node bina-data.mjs
+node bina-pdf.mjs
 node bina-satu-fail.mjs
 ```
 
-Jangan sunting `data/skrip.js` atau `Skrip-Pengacara.html` secara terus — kedua-duanya dijana semula.
+`bina-pdf.mjs` memerlukan Chrome atau Edge. Jika laluan pelayar bukan di lokasi biasa, tetapkan `CHROME_PATH`.
+
+Jangan sunting `data/skrip.js`, `data/pdf.js` atau `Skrip-Pengacara.html` secara terus — semuanya dijana semula.
 
 Untuk ujian modular:
 

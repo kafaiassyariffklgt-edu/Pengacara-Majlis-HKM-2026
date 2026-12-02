@@ -4,7 +4,8 @@
   "private": true,
   "description": "Skrip Pengacara Majlis Anugerah Kecemerlangan & Graduasi Tahun 2026, KAFA Integrasi As-Syariff.",
   "scripts": {
-    "bina": "node bina-data.mjs && node bina-satu-fail.mjs",
+    "bina": "node bina-data.mjs && node bina-pdf.mjs && node bina-satu-fail.mjs",
+    "bina-pdf": "node bina-pdf.mjs",
     "mula": "node serve.mjs"
   }
 }

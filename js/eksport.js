@@ -1,6 +1,6 @@
-/* eksport.js — eksport semua skrip ke DOCX, PDF (A4), TXT dan Markdown.
+/* eksport.js - eksport semua skrip ke DOCX, PDF (A4), TXT dan Markdown.
    DOCX dijana terus dalam pelayar (ZIP + Office Open XML), tanpa pakej luar.
-   PDF menggunakan dialog cetak pelayar dengan layout A4 dan nombor halaman. */
+   PDF dimuat turun terus daripada fail siap sedia; tiada dialog cetak dibuka. */
 (function (root) {
   'use strict';
 
@@ -177,7 +177,7 @@
   }
 
   /* ======================================================================
-     2. Cetak / PDF A4
+     2. HTML untuk PDF A4 (dijana semasa bina)
      ====================================================================== */
 
   function htmlBlok(b) {
@@ -241,8 +241,6 @@
     '*{box-sizing:border-box}',
     'html{background:#e8e2d5}',
     'body{margin:0;color:#17140d;font:10.5pt/1.45 Calibri,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}',
-    '.cetak-bar{position:fixed;z-index:99;left:50%;top:8px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#17140d;color:#fff;padding:8px 14px;font:9pt Calibri,"Segoe UI",Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25)}',
-    '.cetak-bar button{font:700 10pt Calibri,"Segoe UI",Arial,sans-serif;background:#fff;color:#17140d;border:0;padding:6px 12px;cursor:pointer}',
     '.kulit{display:flex;flex-direction:column;justify-content:center;min-height:240mm;break-after:page}',
     '.eyebrow{font-size:8.5pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#6c5ce7;margin:0 0 4mm}',
     '.kulit h1{font-size:28pt;line-height:1.05;letter-spacing:-.03em;margin:0 0 5mm;max-width:16ch}',
@@ -280,7 +278,6 @@
     '}',
     '@media print{',
     '  html{background:#fff}',
-    '  .cetak-bar{display:none}',
     '  .kulit,.item{width:auto;min-height:0;margin:0;padding:0;background:none;box-shadow:none}',
     '  .kulit{min-height:240mm}',
     '  .item{break-before:page}',
@@ -307,7 +304,6 @@
       '<meta name="viewport" content="width=device-width, initial-scale=1">' +
       '<title>Skrip Pengacara Majlis 2026</title>' +
       '<style>' + CSS_CETAK + '</style></head><body>' +
-      '<div class="cetak-bar"><button onclick="window.print()">Cetak / Simpan PDF</button><span>Pilih “Save as PDF” dalam dialog cetak.</span></div>' +
       '<section class="kulit">' +
       '<p class="eyebrow">' + escHtml(data.meta.tajuk) + '</p>' +
       '<h1>' + escHtml(data.meta.majlis) + '</h1>' +
@@ -321,16 +317,28 @@
   }
 
   function pdf(data, state) {
-    var html = binaCetakHtml(data, state);
-    var w = root.open('', '_blank');
-    if (!w) {
-      root.alert('Tetingkap pop-up disekat. Benarkan pop-up untuk menjana PDF, atau gunakan butang Cetak.');
+    var b64 = root.SKRIP_PDF;
+    if (!b64) {
+      root.alert('PDF belum dijana. Jalankan bina-pdf.mjs, atau pilih Word (.docx).');
       return;
     }
-    var auto = '<script>setTimeout(function(){window.focus();window.print();},900);<\/script>';
-    w.document.open();
-    w.document.write(html.replace('</body>', auto + '</body>'));
-    w.document.close();
+
+    if (state && state.ubah && Object.keys(state.ubah).length) {
+      var terus = root.confirm(
+        'PDF ini ialah versi bina asal dan tidak termasuk suntingan terkini. ' +
+        'Untuk versi yang ada suntingan, pilih Word (.docx). Teruskan muat turun PDF?'
+      );
+      if (!terus) return;
+    }
+
+    try {
+      var bin = root.atob(b64);
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      muatFail(new Blob([bytes], { type: 'application/pdf' }), namaFail(data, 'pdf'));
+    } catch (e) {
+      root.alert('PDF tidak dapat disediakan. Sila pilih Word (.docx).');
+    }
   }
 
   /* ======================================================================
@@ -909,10 +917,6 @@
     muatFail(new Blob([binaMd(data, state)], { type: 'text/markdown;charset=utf-8' }), namaFail(data, 'md'));
   }
 
-  function cetak() {
-    root.print();
-  }
-
   function muat(format, data, state) {
     switch (format) {
       case 'docx': docx(data, state); break;
@@ -924,7 +928,6 @@
   }
 
   SPM.eksport = {
-    cetak: cetak,
     muat: muat,
     txt: txt,
     md: md,

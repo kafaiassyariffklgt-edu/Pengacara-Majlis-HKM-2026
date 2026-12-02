@@ -328,7 +328,10 @@
   SPM.alat.initSkrol({
     butang: document.getElementById('skrol'),
     terapung: document.getElementById('skrol-toggle'),
-    laju: document.getElementById('laju')
+    laju: document.getElementById('laju'),
+    nota: document.getElementById('laju-nota'),
+    nilai: state.laju,
+    onSimpan: SPM.store.simpanLaju
   });
 
   SPM.alat.initToggles({
@@ -374,10 +377,6 @@
   setAlat(state.alat, false);
   setBersih(state.bersih, false);
   setPenuh(state.penuh, false);
-
-  document.getElementById('cetak').onclick = function () {
-    SPM.eksport.cetak();
-  };
 
   var butangMuat = document.getElementById('muat');
   var pilihFormat = document.getElementById('format');
