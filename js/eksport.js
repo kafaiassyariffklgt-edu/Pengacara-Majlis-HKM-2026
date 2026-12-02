@@ -317,11 +317,7 @@
   }
 
   function pdf(data, state) {
-    var b64 = root.SKRIP_PDF;
-    if (!b64) {
-      root.alert('PDF belum dijana. Jalankan bina-pdf.mjs, atau pilih Word (.docx).');
-      return;
-    }
+    var nama = namaFail(data, 'pdf');
 
     if (state && state.ubah && Object.keys(state.ubah).length) {
       var terus = root.confirm(
@@ -331,14 +327,26 @@
       if (!terus) return;
     }
 
-    try {
-      var bin = root.atob(b64);
-      var bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      muatFail(new Blob([bytes], { type: 'application/pdf' }), namaFail(data, 'pdf'));
-    } catch (e) {
-      root.alert('PDF tidak dapat disediakan. Sila pilih Word (.docx).');
+    /* Fail tunggal: PDF dibenamkan supaya boleh dimuat turun tanpa internet. */
+    if (root.SKRIP_PDF) {
+      try {
+        var bin = root.atob(root.SKRIP_PDF);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        muatFail(new Blob([bytes], { type: 'application/pdf' }), nama);
+      } catch (e) {
+        root.alert('PDF tidak dapat disediakan. Sila pilih Word (.docx).');
+      }
+      return;
     }
+
+    /* Versi modular: muat turun terus fail PDF siap sedia, tanpa dialog cetak. */
+    var pautan = document.createElement('a');
+    pautan.href = root.SKRIP_PDF_URL || 'data/skrip-pengacara-2026.pdf';
+    pautan.download = nama;
+    document.body.appendChild(pautan);
+    pautan.click();
+    pautan.remove();
   }
 
   /* ======================================================================
