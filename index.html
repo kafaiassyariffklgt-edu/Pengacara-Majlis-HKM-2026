@@ -19,7 +19,14 @@
 <a class="skip" href="#baca">Lompat ke skrip</a>
 <header class="atas">
   <div class="jenama"><img src="aset/logo.png" alt="" width="36" height="36"><b>KAFA Integrasi As-Syariff</b></div>
-  <div class="jam" aria-live="off"><span class="eyebrow">Jam sekarang</span> <b id="jam">--:--</b></div>
+  <div class="waktu">
+    <div class="jam" aria-live="off"><span class="eyebrow">Jam sekarang</span> <b id="jam">--:--</b></div>
+    <dl class="kiraan" aria-label="Kiraan masa majlis">
+      <div><dt id="label-mula">Majlis bermula dalam</dt><dd id="kira-mula">—</dd></div>
+      <div><dt id="label-tamat">Majlis tamat dalam</dt><dd id="kira-tamat">—</dd></div>
+      <div><dt>Telah berlangsung</dt><dd id="kira-lalu">—</dd></div>
+    </dl>
+  </div>
 </header>
 
 <section class="hero">
@@ -56,13 +63,17 @@
 </section>
 
 <div class="susun">
-  <aside class="sisi" aria-label="Senarai item">
+  <aside class="sisi" id="sisi" aria-label="Senarai item">
     <input id="cari" type="search" placeholder="Cari item atau nama" aria-label="Cari item atau nama" autocomplete="off">
     <nav id="senarai"></nav>
   </aside>
   <main id="baca" tabindex="-1"></main>
 </div>
 <footer class="kaki"><span>Kekunci: anak panah kiri dan kanan tukar item, / untuk cari.</span><span id="simpan">Suntingan disimpan dalam pelayar ini.</span></footer>
+<button id="sisi-toggle" class="sisi-toggle" type="button" aria-controls="sisi" aria-expanded="true" aria-label="Sembunyikan senarai item" title="Sembunyikan senarai item">
+  <svg class="ikon-tutup" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15"/><path d="M15.5 9.5 12.5 12l3 2.5"/></svg>
+  <svg class="ikon-buka" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15"/><path d="M12.5 9.5 15.5 12l-3 2.5"/></svg>
+</button>
 <!-- BINA:js -->
 <script src="data/skrip.js"></script>
 <script src="js/store.js"></script>

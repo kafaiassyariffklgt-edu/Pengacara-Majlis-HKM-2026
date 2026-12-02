@@ -26,6 +26,18 @@ Butang **Cetak** mencetak item yang sedang dibaca sahaja. Untuk salinan penuh, g
 
 Eksport DOCX dan PDF mengambil kira suntingan yang dibuat melalui butang **Sunting**.
 
+## Masa dan senarai item
+
+Di bawah jam, tiga kiraan dipaparkan secara langsung:
+
+- **Majlis bermula dalam** — baki masa sebelum majlis bermula.
+- **Majlis tamat dalam** — baki masa sebelum majlis tamat.
+- **Telah berlangsung** — tempoh majlis telah berjalan (berhenti pada waktu tamat).
+
+Waktu mula dan tamat diambil daripada `meta.masaMula` dan `meta.masaTamat` dalam `data/skrip.json`. Jika tiada, sistem menggunakan masa item pertama dan terakhir.
+
+Butang bulat di kanan bawah menyembunyikan atau membuka senarai item. Pilihan ini disimpan dalam pelayar. Tekan `/` untuk membuka semula senarai dan terus mencari.
+
 ## Struktur projek
 
 ```

@@ -56,6 +56,15 @@ body.edit #baca{outline:3px dashed var(--accent);background:#fff}
 .nav{display:flex;justify-content:space-between;margin-top:30px;gap:10px}
 .sembunyi-arahan .arahan:not(.slaid):not(.cue){display:none}
 .sembunyi-slaid .arahan.slaid,.sembunyi-slaid .arahan.cue{display:none}
+.sisi-toggle{position:fixed;z-index:30;right:18px;bottom:18px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:2px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:var(--sh);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.sisi-toggle:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.sisi-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sisi-toggle .ikon-buka{display:none}
+body.sisi-tutup .sisi-toggle .ikon-tutup{display:none}
+body.sisi-tutup .sisi-toggle .ikon-buka{display:block}
+body.sisi-tutup .susun{grid-template-columns:minmax(0,1fr)}
+body.sisi-tutup .sisi{display:none}
+body.sisi-tutup #baca{max-width:880px;margin:0 auto}
 @media(max-width:860px){
   .susun{grid-template-columns:1fr}
   .sisi{position:static;max-height:300px}

@@ -31,13 +31,15 @@
         mc: 'semua',
         z: baca('z', 1),
         siap: baca('siap', {}),
-        ubah: baca('ubah', {})
+        ubah: baca('ubah', {}),
+        sisi: baca('sisi', true)
       };
 
       if (!Number.isInteger(state.i) || state.i < 0 || state.i >= jumlahItem) state.i = 0;
       if (typeof state.z !== 'number' || !isFinite(state.z)) state.z = 1;
       if (!state.siap || typeof state.siap !== 'object') state.siap = {};
       if (!state.ubah || typeof state.ubah !== 'object') state.ubah = {};
+      if (typeof state.sisi !== 'boolean') state.sisi = true;
 
       this.state = state;
       return state;
@@ -57,6 +59,10 @@
 
     simpanUbah: function (ubah) {
       tulis('ubah', ubah);
+    },
+
+    simpanSisi: function (buka) {
+      tulis('sisi', !!buka);
     },
 
     buangUbah: function (id) {

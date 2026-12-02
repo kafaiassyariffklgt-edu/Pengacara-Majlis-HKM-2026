@@ -82,11 +82,84 @@
     return tick;
   }
 
+  function dua(n) {
+    return (n < 10 ? '0' : '') + n;
+  }
+
+  function tempoh(ms) {
+    var total = Math.max(0, Math.floor(ms / 1000));
+    var hari = Math.floor(total / 86400);
+    var jam = Math.floor((total % 86400) / 3600);
+    var minit = Math.floor((total % 3600) / 60);
+    var saat = total % 60;
+    return (hari ? hari + ' hari ' : '') + dua(jam) + ':' + dua(minit) + ':' + dua(saat);
+  }
+
+  function initKiraan(pilihan) {
+    var nilai = pilihan.nilai || {};
+    var label = pilihan.label || {};
+    var mula = pilihan.mula;
+    var tamat = pilihan.tamat;
+
+    function tick() {
+      var n = new Date();
+
+      if (!(mula instanceof Date) || !(tamat instanceof Date) ||
+          isNaN(mula.getTime()) || isNaN(tamat.getTime())) {
+        if (nilai.mula) nilai.mula.textContent = '—';
+        if (nilai.tamat) nilai.tamat.textContent = '—';
+        if (nilai.lalu) nilai.lalu.textContent = '—';
+        return;
+      }
+
+      var sebelumMula = mula - n;
+      if (sebelumMula > 0) {
+        if (label.mula) label.mula.textContent = 'Majlis bermula dalam';
+        nilai.mula.textContent = tempoh(sebelumMula);
+        nilai.mula.classList.remove('telah');
+      } else {
+        if (label.mula) label.mula.textContent = 'Majlis bermula';
+        nilai.mula.textContent = 'Telah bermula';
+        nilai.mula.classList.add('telah');
+      }
+
+      var sebelumTamat = tamat - n;
+      if (sebelumTamat > 0) {
+        if (label.tamat) label.tamat.textContent = 'Majlis tamat dalam';
+        nilai.tamat.textContent = tempoh(sebelumTamat);
+        nilai.tamat.classList.remove('telah');
+      } else {
+        if (label.tamat) label.tamat.textContent = 'Majlis tamat';
+        nilai.tamat.textContent = 'Telah tamat';
+        nilai.tamat.classList.add('telah');
+      }
+
+      if (n < mula) {
+        nilai.lalu.textContent = 'Belum bermula';
+        nilai.lalu.classList.add('telah');
+      } else {
+        var akhir = n < tamat ? n : tamat;
+        nilai.lalu.textContent = tempoh(akhir - mula);
+        nilai.lalu.classList.remove('telah');
+      }
+    }
+
+    tick();
+    var id = root.setInterval(tick, 1000);
+
+    return {
+      tick: tick,
+      henti: function () { root.clearInterval(id); }
+    };
+  }
+
   SPM.alat = {
     initZum: initZum,
     initSkrol: initSkrol,
     initToggles: initToggles,
     initJam: initJam,
+    initKiraan: initKiraan,
+    tempoh: tempoh,
     setZum: setZum
   };
 })(window);

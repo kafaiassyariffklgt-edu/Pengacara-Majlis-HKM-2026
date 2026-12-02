@@ -6,7 +6,7 @@
 }
 @media print{
   body{background:#fff}
-  .atas,.hero,.alat,.sisi,.kaki,.nav,.siapbtn,.skip{display:none}
+  .atas,.hero,.alat,.sisi,.sisi-toggle,.kaki,.nav,.siapbtn,.skip{display:none}
   .susun{display:block;padding:0}
   #baca{font-size:14pt}
   .arahan,.peralihan{break-inside:avoid}

@@ -36,6 +36,37 @@
     return new Date(+m[3], b, +m[1]);
   }
 
+  function jamMinit(s) {
+    var m = String(s || '').trim().match(/^(\d{1,2})[:.](\d{2})\s*(AM|PM)$/i);
+    if (!m) return null;
+    return (+m[1] % 12) * 60 + (Math.floor(+m[2])) + (/PM/i.test(m[3]) ? 720 : 0);
+  }
+
+  function masaMajlis() {
+    var t = tarikhMajlis();
+    if (!t) return null;
+
+    var mula = jamMinit(D.meta.masaMula);
+    var tamat = jamMinit(D.meta.masaTamat);
+
+    if (mula == null || tamat == null) {
+      S.forEach(function (s) {
+        var r = mnt(s);
+        if (!r) return;
+        if (mula == null || r[0] < mula) mula = r[0];
+        if (tamat == null || r[1] > tamat) tamat = r[1];
+      });
+    }
+
+    if (mula == null || tamat == null) return null;
+    if (tamat <= mula) tamat += 24 * 60;
+
+    return {
+      mula: new Date(t.getFullYear(), t.getMonth(), t.getDate(), 0, mula),
+      tamat: new Date(t.getFullYear(), t.getMonth(), t.getDate(), 0, tamat)
+    };
+  }
+
   function hariIni() {
     var t = tarikhMajlis();
     if (!t) return false;
@@ -116,6 +147,27 @@
     papar();
   }
 
+  var togSisi = document.getElementById('sisi-toggle');
+
+  function setSisi(buka) {
+    state.sisi = !!buka;
+    document.body.classList.toggle('sisi-tutup', !state.sisi);
+    if (togSisi) {
+      var label = state.sisi ? 'Sembunyikan senarai item' : 'Tunjukkan senarai item';
+      togSisi.setAttribute('aria-expanded', state.sisi ? 'true' : 'false');
+      togSisi.setAttribute('aria-label', label);
+      togSisi.title = label;
+    }
+    SPM.store.simpanSisi(state.sisi);
+  }
+
+  if (togSisi) {
+    togSisi.addEventListener('click', function () {
+      setSisi(!state.sisi);
+    });
+    setSisi(state.sisi);
+  }
+
   el.senarai.addEventListener('click', function (e) {
     var b = e.target.closest('.it');
     if (b) pergi(+b.dataset.i);
@@ -163,6 +215,7 @@
     }
     if (e.key === '/') {
       e.preventDefault();
+      if (!state.sisi) setSisi(true);
       el.cari.focus();
     }
   });
@@ -211,6 +264,22 @@
   }
 
   el.meta.textContent = D.meta.majlis + ' · ' + D.meta.tarikh + ' · ' + D.meta.tempat;
+
+  var masa = masaMajlis();
+  SPM.alat.initKiraan({
+    mula: masa && masa.mula,
+    tamat: masa && masa.tamat,
+    nilai: {
+      mula: document.getElementById('kira-mula'),
+      tamat: document.getElementById('kira-tamat'),
+      lalu: document.getElementById('kira-lalu')
+    },
+    label: {
+      mula: document.getElementById('label-mula'),
+      tamat: document.getElementById('label-tamat')
+    }
+  });
+
   SPM.alat.initJam(el.jam, senarai);
   papar();
 })(window);
