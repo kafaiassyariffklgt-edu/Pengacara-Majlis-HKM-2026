@@ -126,17 +126,53 @@
     el.senarai.innerHTML = h || '<p class="meta">Tiada padanan.</p>';
   }
 
+  function setEditTersedia(on) {
+    ['edit', 'reset'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (!b) return;
+      b.disabled = !on;
+      b.title = on ? '' : 'Tutup Full Skrip untuk menggunakan alat suntingan';
+    });
+  }
+
   function papar() {
     var s = S[state.i];
     SPM.store.simpanIndeks(state.i);
-    el.baca.innerHTML = SPM.render.baca(s, {
-      i: state.i,
-      jumlah: S.length,
-      mc: state.mc,
-      siap: state.siap,
-      ubah: state.ubah
-    });
-    modEdit.setEditable(document.body.classList.contains('edit'));
+
+    if (state.penuh) {
+      var h = '<div class="penuh-kepala">' +
+        '<p class="eyebrow">Skrip penuh · ' + S.length + ' item</p>' +
+        '<h2>' + SPM.render.esc(D.meta.majlis) + '</h2>' +
+        '<p class="meta">' + SPM.render.esc(D.meta.tarikh + ' · ' + D.meta.tempat) + '</p>' +
+        '</div>';
+
+      S.forEach(function (seg, i) {
+        h += '<section class="seg-penuh" id="seg-' + i + '" data-i="' + i + '">' +
+          SPM.render.baca(seg, {
+            i: i,
+            jumlah: S.length,
+            mc: state.mc,
+            siap: state.siap,
+            ubah: state.ubah,
+            penuh: true,
+            idIsi: 'isi-' + i
+          }) + '</section>';
+      });
+
+      el.baca.innerHTML = h;
+      setEditTersedia(false);
+    } else {
+      el.baca.innerHTML = SPM.render.baca(s, {
+        i: state.i,
+        jumlah: S.length,
+        mc: state.mc,
+        siap: state.siap,
+        ubah: state.ubah
+      });
+      setEditTersedia(true);
+      modEdit.setEditable(document.body.classList.contains('edit'));
+    }
+
     senarai();
     root.scrollTo({ top: 0 });
   }
@@ -148,6 +184,7 @@
   }
 
   var togSisi = document.getElementById('sisi-toggle');
+  var togAlat = document.getElementById('alat-toggle');
 
   function setSisi(buka) {
     state.sisi = !!buka;
@@ -161,6 +198,41 @@
     SPM.store.simpanSisi(state.sisi);
   }
 
+  function setAlat(buka, simpan) {
+    state.alat = !!buka;
+    document.body.classList.toggle('alat-tutup', !state.alat);
+    if (togAlat) {
+      var label = state.alat ? 'Sembunyikan menu alat' : 'Tunjukkan menu alat';
+      togAlat.setAttribute('aria-expanded', state.alat ? 'true' : 'false');
+      togAlat.setAttribute('aria-label', label);
+      togAlat.title = label;
+    }
+    if (simpan !== false) SPM.store.simpanAlat(state.alat);
+  }
+
+  function setBersih(on, simpan) {
+    state.bersih = !!on;
+    document.body.classList.toggle('bersih', state.bersih);
+    var b = document.getElementById('bersih');
+    if (b) {
+      b.classList.toggle('on', state.bersih);
+      b.setAttribute('aria-pressed', state.bersih ? 'true' : 'false');
+    }
+    if (state.bersih) setAlat(false, simpan);
+    if (simpan !== false) SPM.store.simpanBersih(state.bersih);
+  }
+
+  function setPenuh(on, simpan) {
+    if (on && document.body.classList.contains('edit')) modEdit.toggle();
+    state.penuh = !!on;
+    var b = document.getElementById('penuh');
+    if (b) {
+      b.classList.toggle('on', state.penuh);
+      b.setAttribute('aria-pressed', state.penuh ? 'true' : 'false');
+    }
+    if (simpan !== false) SPM.store.simpanPenuh(state.penuh);
+  }
+
   if (togSisi) {
     togSisi.addEventListener('click', function () {
       setSisi(!state.sisi);
@@ -168,9 +240,27 @@
     setSisi(state.sisi);
   }
 
+  if (togAlat) {
+    togAlat.addEventListener('click', function () {
+      setAlat(!state.alat);
+    });
+  }
+
   el.senarai.addEventListener('click', function (e) {
     var b = e.target.closest('.it');
-    if (b) pergi(+b.dataset.i);
+    if (!b) return;
+    var i = +b.dataset.i;
+
+    if (state.penuh) {
+      state.i = i;
+      SPM.store.simpanIndeks(i);
+      senarai();
+      var t = document.getElementById('seg-' + i);
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    pergi(i);
   });
 
   el.baca.addEventListener('click', function (e) {
@@ -205,18 +295,25 @@
     var ed = e.target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
     if (ed) return;
 
-    if (e.key === 'ArrowRight') {
+    if (e.key === 'ArrowRight' && !state.penuh) {
       e.preventDefault();
       pergi(state.i + 1);
     }
-    if (e.key === 'ArrowLeft') {
+    if (e.key === 'ArrowLeft' && !state.penuh) {
       e.preventDefault();
       pergi(state.i - 1);
     }
     if (e.key === '/') {
       e.preventDefault();
+      if (state.bersih) setBersih(false);
       if (!state.sisi) setSisi(true);
+      setAlat(true);
       el.cari.focus();
+    }
+    if (e.key === 'Escape' && state.bersih) {
+      e.preventDefault();
+      setBersih(false);
+      setAlat(true);
     }
   });
 
@@ -230,6 +327,7 @@
 
   SPM.alat.initSkrol({
     butang: document.getElementById('skrol'),
+    terapung: document.getElementById('skrol-toggle'),
     laju: document.getElementById('laju')
   });
 
@@ -250,6 +348,32 @@
     onSimpan: SPM.store.simpanUbah,
     onPapar: papar
   });
+
+  var bPenuh = document.getElementById('penuh');
+  if (bPenuh) {
+    bPenuh.onclick = function () {
+      setPenuh(!state.penuh);
+      papar();
+      if (state.penuh) {
+        root.requestAnimationFrame(function () {
+          var t = document.getElementById('seg-' + state.i);
+          if (t) t.scrollIntoView({ block: 'start' });
+        });
+      }
+    };
+  }
+
+  var bBersih = document.getElementById('bersih');
+  if (bBersih) {
+    bBersih.onclick = function () {
+      setBersih(!state.bersih);
+      if (!state.bersih) setAlat(true);
+    };
+  }
+
+  setAlat(state.alat, false);
+  setBersih(state.bersih, false);
+  setPenuh(state.penuh, false);
 
   document.getElementById('cetak').onclick = function () {
     SPM.eksport.cetak();

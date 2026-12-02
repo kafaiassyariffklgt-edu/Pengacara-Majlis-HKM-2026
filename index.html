@@ -35,9 +35,13 @@
   <p class="sub">Satu skrip untuk MC1 dan MC2. Baca, tapis, suntik dan cetak tanpa log masuk.</p>
 </section>
 
-<section class="alat card" aria-label="Alat skrip">
+<section class="alat card" id="alat" aria-label="Alat skrip">
   <div class="kumpulan" role="group" aria-label="Tapis pengacara">
     <button data-mc="semua" class="seg on" aria-pressed="true">Semua</button><button data-mc="MC1" class="seg" aria-pressed="false">MC1</button><button data-mc="MC2" class="seg" aria-pressed="false">MC2</button>
+  </div>
+  <div class="kumpulan" role="group" aria-label="Mod paparan">
+    <button id="penuh" class="seg" aria-pressed="false">Full Skrip</button>
+    <button id="bersih" class="seg" aria-pressed="false">Clean Mode</button>
   </div>
   <label class="sw"><input type="checkbox" id="t-arahan" checked> Arahan pentas</label>
   <label class="sw"><input type="checkbox" id="t-slaid" checked> Slaid dan cue</label>
@@ -69,10 +73,17 @@
   </aside>
   <main id="baca" tabindex="-1"></main>
 </div>
-<footer class="kaki"><span>Kekunci: anak panah kiri dan kanan tukar item, / untuk cari.</span><span id="simpan">Suntingan disimpan dalam pelayar ini.</span></footer>
+<footer class="kaki"><span>Kekunci: anak panah kiri dan kanan tukar item, / untuk cari. Butang kiri bawah: auto-skrol.</span><span id="simpan">Suntingan disimpan dalam pelayar ini.</span></footer>
+<button id="alat-toggle" class="alat-toggle" type="button" aria-controls="alat" aria-expanded="true" aria-label="Sembunyikan menu alat" title="Sembunyikan menu alat">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
 <button id="sisi-toggle" class="sisi-toggle" type="button" aria-controls="sisi" aria-expanded="true" aria-label="Sembunyikan senarai item" title="Sembunyikan senarai item">
   <svg class="ikon-tutup" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15"/><path d="M15.5 9.5 12.5 12l3 2.5"/></svg>
   <svg class="ikon-buka" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15"/><path d="M12.5 9.5 15.5 12l-3 2.5"/></svg>
+</button>
+<button id="skrol-toggle" class="skrol-toggle" type="button" aria-pressed="false" aria-label="Mulakan auto-skrol" title="Mulakan auto-skrol">
+  <svg class="ikon-skrol" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7.5 5 5 5-5"/><path d="m7 13.5 5 5 5-5"/></svg>
+  <svg class="ikon-henti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13"/></svg>
 </button>
 <!-- BINA:js -->
 <script src="data/skrip.js"></script>

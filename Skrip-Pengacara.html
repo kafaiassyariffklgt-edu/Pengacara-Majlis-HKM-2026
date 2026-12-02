@@ -120,21 +120,44 @@ th{background:var(--lav)}
 .isi:empty:before{content:attr(data-ph);color:var(--muted)}
 body.edit #baca{outline:3px dashed var(--accent);background:#fff}
 .nav{display:flex;justify-content:space-between;margin-top:30px;gap:10px}
+.penuh-kepala{padding-bottom:22px;margin-bottom:32px;border-bottom:2px solid var(--ink)}
+.penuh-kepala h2{font-size:clamp(25px,3.4vw,34px);margin:6px 0 4px}
+.seg-penuh{scroll-margin-top:18px}
+.seg-penuh + .seg-penuh{margin-top:46px;padding-top:38px;border-top:2px solid var(--ink)}
+.seg-penuh .kepala{padding-bottom:16px;border-bottom:1.5px dashed rgba(23,20,13,.3);margin-bottom:18px}
 .sembunyi-arahan .arahan:not(.slaid):not(.cue){display:none}
 .sembunyi-slaid .arahan.slaid,.sembunyi-slaid .arahan.cue{display:none}
-.sisi-toggle{position:fixed;z-index:30;right:18px;bottom:18px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:2px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:var(--sh);cursor:pointer;transition:transform .12s,box-shadow .12s}
-.sisi-toggle:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
-.sisi-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.seg:disabled,.btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;transform:none}
+.sisi-toggle,.alat-toggle,.skrol-toggle{position:fixed;z-index:30;right:18px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:2px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:var(--sh);cursor:pointer;transition:transform .12s,box-shadow .12s,background .12s,color .12s}
+.sisi-toggle{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.alat-toggle{bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+.skrol-toggle{left:18px;right:auto;bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.sisi-toggle:hover,.alat-toggle:hover,.skrol-toggle:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.sisi-toggle svg,.alat-toggle svg,.skrol-toggle svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sisi-toggle .ikon-buka{display:none}
 body.sisi-tutup .sisi-toggle .ikon-tutup{display:none}
 body.sisi-tutup .sisi-toggle .ikon-buka{display:block}
+.skrol-toggle .ikon-henti{display:none}
+.skrol-toggle[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.skrol-toggle[aria-pressed=true] .ikon-skrol{display:none}
+.skrol-toggle[aria-pressed=true] .ikon-henti{display:block}
 body.sisi-tutup .susun{grid-template-columns:minmax(0,1fr)}
 body.sisi-tutup .sisi{display:none}
 body.sisi-tutup #baca{max-width:880px;margin:0 auto}
+body.alat-tutup .alat{display:none}
+body.bersih{background:var(--paper)}
+body.bersih .atas,body.bersih .hero,body.bersih .sisi,body.bersih .kaki{display:none}
+body.bersih .susun{display:block;max-width:none;padding:0}
+body.bersih #baca{max-width:none;margin:0;padding:max(20px,env(safe-area-inset-top)) clamp(28px,4vw,64px) 120px;font-size:calc(20px*var(--z));line-height:1.75}
+body.bersih .alat{max-width:none;margin:14px clamp(28px,4vw,64px) 0}
+body.bersih .sisi-toggle{display:none}
+body.bersih .alat-toggle{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 @media(max-width:860px){
   .susun{grid-template-columns:1fr}
   .sisi{position:static;max-height:300px}
   #baca{padding:20px 4px}
+  body.bersih #baca{padding:26px 20px 100px}
+  body.bersih .alat{margin:12px 12px 0;max-width:none}
 }
 
 /* css/cetak.css */
@@ -146,10 +169,15 @@ body.sisi-tutup #baca{max-width:880px;margin:0 auto}
 }
 @media print{
   body{background:#fff}
-  .atas,.hero,.alat,.sisi,.sisi-toggle,.kaki,.nav,.siapbtn,.skip{display:none}
+  .atas,.hero,.alat,.sisi,.sisi-toggle,.alat-toggle,.skrol-toggle,.kaki,.nav,.siapbtn,.skip{display:none}
   .susun{display:block;padding:0}
   #baca{font-size:14pt}
+  body.bersih #baca{max-width:none;margin:0;padding:0;font-size:14pt;line-height:1.55}
+  body.bersih .susun{max-width:none;padding:0}
   .arahan,.peralihan{break-inside:avoid}
+  .seg-penuh{break-before:page}
+  .seg-penuh:first-of-type{break-before:auto}
+  .penuh-kepala{break-after:page}
 }
 </style>
 </head>
@@ -173,9 +201,13 @@ body.sisi-tutup #baca{max-width:880px;margin:0 auto}
   <p class="sub">Satu skrip untuk MC1 dan MC2. Baca, tapis, suntik dan cetak tanpa log masuk.</p>
 </section>
 
-<section class="alat card" aria-label="Alat skrip">
+<section class="alat card" id="alat" aria-label="Alat skrip">
   <div class="kumpulan" role="group" aria-label="Tapis pengacara">
     <button data-mc="semua" class="seg on" aria-pressed="true">Semua</button><button data-mc="MC1" class="seg" aria-pressed="false">MC1</button><button data-mc="MC2" class="seg" aria-pressed="false">MC2</button>
+  </div>
+  <div class="kumpulan" role="group" aria-label="Mod paparan">
+    <button id="penuh" class="seg" aria-pressed="false">Full Skrip</button>
+    <button id="bersih" class="seg" aria-pressed="false">Clean Mode</button>
   </div>
   <label class="sw"><input type="checkbox" id="t-arahan" checked> Arahan pentas</label>
   <label class="sw"><input type="checkbox" id="t-slaid" checked> Slaid dan cue</label>
@@ -207,10 +239,17 @@ body.sisi-tutup #baca{max-width:880px;margin:0 auto}
   </aside>
   <main id="baca" tabindex="-1"></main>
 </div>
-<footer class="kaki"><span>Kekunci: anak panah kiri dan kanan tukar item, / untuk cari.</span><span id="simpan">Suntingan disimpan dalam pelayar ini.</span></footer>
+<footer class="kaki"><span>Kekunci: anak panah kiri dan kanan tukar item, / untuk cari. Butang kiri bawah: auto-skrol.</span><span id="simpan">Suntingan disimpan dalam pelayar ini.</span></footer>
+<button id="alat-toggle" class="alat-toggle" type="button" aria-controls="alat" aria-expanded="true" aria-label="Sembunyikan menu alat" title="Sembunyikan menu alat">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
 <button id="sisi-toggle" class="sisi-toggle" type="button" aria-controls="sisi" aria-expanded="true" aria-label="Sembunyikan senarai item" title="Sembunyikan senarai item">
   <svg class="ikon-tutup" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15"/><path d="M15.5 9.5 12.5 12l3 2.5"/></svg>
   <svg class="ikon-buka" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15"/><path d="M12.5 9.5 15.5 12l-3 2.5"/></svg>
+</button>
+<button id="skrol-toggle" class="skrol-toggle" type="button" aria-pressed="false" aria-label="Mulakan auto-skrol" title="Mulakan auto-skrol">
+  <svg class="ikon-skrol" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7.5 5 5 5-5"/><path d="m7 13.5 5 5 5-5"/></svg>
+  <svg class="ikon-henti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13"/></svg>
 </button>
 <script>
 /* Dijana oleh bina-data.mjs daripada data/skrip.json. Jangan sunting fail ini. */
@@ -252,7 +291,10 @@ window.SKRIP={"meta":{"tajuk":"Skrip Pengacara Majlis","majlis":"Majlis Anugerah
         z: baca('z', 1),
         siap: baca('siap', {}),
         ubah: baca('ubah', {}),
-        sisi: baca('sisi', true)
+        sisi: baca('sisi', true),
+        penuh: baca('penuh', false),
+        bersih: baca('bersih', false),
+        alat: baca('alat', true)
       };
 
       if (!Number.isInteger(state.i) || state.i < 0 || state.i >= jumlahItem) state.i = 0;
@@ -260,6 +302,9 @@ window.SKRIP={"meta":{"tajuk":"Skrip Pengacara Majlis","majlis":"Majlis Anugerah
       if (!state.siap || typeof state.siap !== 'object') state.siap = {};
       if (!state.ubah || typeof state.ubah !== 'object') state.ubah = {};
       if (typeof state.sisi !== 'boolean') state.sisi = true;
+      if (typeof state.penuh !== 'boolean') state.penuh = false;
+      if (typeof state.bersih !== 'boolean') state.bersih = false;
+      if (typeof state.alat !== 'boolean') state.alat = true;
 
       this.state = state;
       return state;
@@ -283,6 +328,18 @@ window.SKRIP={"meta":{"tajuk":"Skrip Pengacara Majlis","majlis":"Majlis Anugerah
 
     simpanSisi: function (buka) {
       tulis('sisi', !!buka);
+    },
+
+    simpanPenuh: function (buka) {
+      tulis('penuh', !!buka);
+    },
+
+    simpanBersih: function (buka) {
+      tulis('bersih', !!buka);
+    },
+
+    simpanAlat: function (buka) {
+      tulis('alat', !!buka);
     },
 
     buangUbah: function (id) {
@@ -412,6 +469,7 @@ window.SKRIP={"meta":{"tajuk":"Skrip Pengacara Majlis","majlis":"Majlis Anugerah
   function baca(s, pilihan) {
     pilihan = pilihan || {};
     var inner = pilihan.ubah && pilihan.ubah[s.id];
+    var idIsi = pilihan.idIsi || 'isi';
 
     if (!inner) {
       inner = s.blok.filter(function (b) {
@@ -428,14 +486,14 @@ window.SKRIP={"meta":{"tajuk":"Skrip Pengacara Majlis","majlis":"Majlis Anugerah
       '<span class="tag">' + esc(s.mc) + '</span>' +
       '<h2>' + esc(s.tajuk) + '</h2>' +
       '<p class="meta">' + esc(s.masa12) + ' · ' + esc(s.durasi) + '</p>' +
-      '<button class="btn siapbtn" id="siapbtn">' +
-      (pilihan.siap && pilihan.siap[s.id] ? 'Batal tanda selesai' : 'Tanda selesai') +
-      '</button></div>' +
-      '<div id="isi">' + inner + '</div>' +
-      '<div class="nav">' +
-      '<button class="seg" id="sblm"' + (pilihan.i ? '' : ' disabled') + '>Sebelumnya</button>' +
-      '<button class="btn" id="seterus"' + (pilihan.i < pilihan.jumlah - 1 ? '' : ' disabled') + '>Seterusnya &rarr;</button>' +
-      '</div>';
+      (pilihan.penuh ? '' : '<button class="btn siapbtn" id="siapbtn">' +
+        (pilihan.siap && pilihan.siap[s.id] ? 'Batal tanda selesai' : 'Tanda selesai') +
+        '</button>') + '</div>' +
+      '<div id="' + esc(idIsi) + '">' + inner + '</div>' +
+      (pilihan.penuh ? '' : '<div class="nav">' +
+        '<button class="seg" id="sblm"' + (pilihan.i ? '' : ' disabled') + '>Sebelumnya</button>' +
+        '<button class="btn" id="seterus"' + (pilihan.i < pilihan.jumlah - 1 ? '' : ' disabled') + '>Seterusnya &rarr;</button>' +
+        '</div>');
   }
 
   SPM.render = {
@@ -481,33 +539,60 @@ window.SKRIP={"meta":{"tajuk":"Skrip Pengacara Majlis","majlis":"Majlis Anugerah
 
   function initSkrol(pilihan) {
     var butang = pilihan.butang;
+    var terapung = pilihan.terapung;
     var laju = pilihan.laju;
+    var aktif = false;
 
     function loop(ts) {
+      if (!aktif) return;
+      var el = document.scrollingElement || document.documentElement;
+      var max = el.scrollHeight - root.innerHeight;
+      if (el.scrollTop >= max - 1) {
+        setAktif(false);
+        return;
+      }
       var v = +laju.value * 12;
-      root.scrollBy(0, v * (ts - last) / 1000);
+      el.scrollTop = Math.min(max, el.scrollTop + v * (ts - last) / 1000);
       last = ts;
       raf = root.requestAnimationFrame(loop);
     }
 
-    butang.onclick = function () {
-      var on = this.getAttribute('aria-pressed') !== 'true';
-      this.setAttribute('aria-pressed', on);
-      this.textContent = on ? 'Henti skrol' : 'Auto-skrol';
-      if (on) {
+    function papar() {
+      if (butang) {
+        butang.setAttribute('aria-pressed', aktif ? 'true' : 'false');
+        butang.textContent = aktif ? 'Henti skrol' : 'Auto-skrol';
+      }
+      if (terapung) {
+        var label = aktif ? 'Hentikan auto-skrol' : 'Mulakan auto-skrol';
+        terapung.setAttribute('aria-pressed', aktif ? 'true' : 'false');
+        terapung.setAttribute('aria-label', label);
+        terapung.title = label;
+      }
+    }
+
+    function setAktif(on) {
+      aktif = !!on;
+      if (aktif) {
         last = performance.now();
         raf = root.requestAnimationFrame(loop);
       } else {
         root.cancelAnimationFrame(raf);
+        raf = null;
       }
-    };
+      papar();
+    }
+
+    function tukar() {
+      setAktif(!aktif);
+    }
+
+    if (butang) butang.onclick = tukar;
+    if (terapung) terapung.onclick = tukar;
+    papar();
 
     return {
-      henti: function () {
-        butang.setAttribute('aria-pressed', 'false');
-        butang.textContent = 'Auto-skrol';
-        root.cancelAnimationFrame(raf);
-      }
+      henti: function () { setAktif(false); },
+      set: setAktif
     };
   }
 
@@ -1745,17 +1830,53 @@ window.SKRIP={"meta":{"tajuk":"Skrip Pengacara Majlis","majlis":"Majlis Anugerah
     el.senarai.innerHTML = h || '<p class="meta">Tiada padanan.</p>';
   }
 
+  function setEditTersedia(on) {
+    ['edit', 'reset'].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (!b) return;
+      b.disabled = !on;
+      b.title = on ? '' : 'Tutup Full Skrip untuk menggunakan alat suntingan';
+    });
+  }
+
   function papar() {
     var s = S[state.i];
     SPM.store.simpanIndeks(state.i);
-    el.baca.innerHTML = SPM.render.baca(s, {
-      i: state.i,
-      jumlah: S.length,
-      mc: state.mc,
-      siap: state.siap,
-      ubah: state.ubah
-    });
-    modEdit.setEditable(document.body.classList.contains('edit'));
+
+    if (state.penuh) {
+      var h = '<div class="penuh-kepala">' +
+        '<p class="eyebrow">Skrip penuh · ' + S.length + ' item</p>' +
+        '<h2>' + SPM.render.esc(D.meta.majlis) + '</h2>' +
+        '<p class="meta">' + SPM.render.esc(D.meta.tarikh + ' · ' + D.meta.tempat) + '</p>' +
+        '</div>';
+
+      S.forEach(function (seg, i) {
+        h += '<section class="seg-penuh" id="seg-' + i + '" data-i="' + i + '">' +
+          SPM.render.baca(seg, {
+            i: i,
+            jumlah: S.length,
+            mc: state.mc,
+            siap: state.siap,
+            ubah: state.ubah,
+            penuh: true,
+            idIsi: 'isi-' + i
+          }) + '</section>';
+      });
+
+      el.baca.innerHTML = h;
+      setEditTersedia(false);
+    } else {
+      el.baca.innerHTML = SPM.render.baca(s, {
+        i: state.i,
+        jumlah: S.length,
+        mc: state.mc,
+        siap: state.siap,
+        ubah: state.ubah
+      });
+      setEditTersedia(true);
+      modEdit.setEditable(document.body.classList.contains('edit'));
+    }
+
     senarai();
     root.scrollTo({ top: 0 });
   }
@@ -1767,6 +1888,7 @@ window.SKRIP={"meta":{"tajuk":"Skrip Pengacara Majlis","majlis":"Majlis Anugerah
   }
 
   var togSisi = document.getElementById('sisi-toggle');
+  var togAlat = document.getElementById('alat-toggle');
 
   function setSisi(buka) {
     state.sisi = !!buka;
@@ -1780,6 +1902,41 @@ window.SKRIP={"meta":{"tajuk":"Skrip Pengacara Majlis","majlis":"Majlis Anugerah
     SPM.store.simpanSisi(state.sisi);
   }
 
+  function setAlat(buka, simpan) {
+    state.alat = !!buka;
+    document.body.classList.toggle('alat-tutup', !state.alat);
+    if (togAlat) {
+      var label = state.alat ? 'Sembunyikan menu alat' : 'Tunjukkan menu alat';
+      togAlat.setAttribute('aria-expanded', state.alat ? 'true' : 'false');
+      togAlat.setAttribute('aria-label', label);
+      togAlat.title = label;
+    }
+    if (simpan !== false) SPM.store.simpanAlat(state.alat);
+  }
+
+  function setBersih(on, simpan) {
+    state.bersih = !!on;
+    document.body.classList.toggle('bersih', state.bersih);
+    var b = document.getElementById('bersih');
+    if (b) {
+      b.classList.toggle('on', state.bersih);
+      b.setAttribute('aria-pressed', state.bersih ? 'true' : 'false');
+    }
+    if (state.bersih) setAlat(false, simpan);
+    if (simpan !== false) SPM.store.simpanBersih(state.bersih);
+  }
+
+  function setPenuh(on, simpan) {
+    if (on && document.body.classList.contains('edit')) modEdit.toggle();
+    state.penuh = !!on;
+    var b = document.getElementById('penuh');
+    if (b) {
+      b.classList.toggle('on', state.penuh);
+      b.setAttribute('aria-pressed', state.penuh ? 'true' : 'false');
+    }
+    if (simpan !== false) SPM.store.simpanPenuh(state.penuh);
+  }
+
   if (togSisi) {
     togSisi.addEventListener('click', function () {
       setSisi(!state.sisi);
@@ -1787,9 +1944,27 @@ window.SKRIP={"meta":{"tajuk":"Skrip Pengacara Majlis","majlis":"Majlis Anugerah
     setSisi(state.sisi);
   }
 
+  if (togAlat) {
+    togAlat.addEventListener('click', function () {
+      setAlat(!state.alat);
+    });
+  }
+
   el.senarai.addEventListener('click', function (e) {
     var b = e.target.closest('.it');
-    if (b) pergi(+b.dataset.i);
+    if (!b) return;
+    var i = +b.dataset.i;
+
+    if (state.penuh) {
+      state.i = i;
+      SPM.store.simpanIndeks(i);
+      senarai();
+      var t = document.getElementById('seg-' + i);
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
+    pergi(i);
   });
 
   el.baca.addEventListener('click', function (e) {
@@ -1824,18 +1999,25 @@ window.SKRIP={"meta":{"tajuk":"Skrip Pengacara Majlis","majlis":"Majlis Anugerah
     var ed = e.target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
     if (ed) return;
 
-    if (e.key === 'ArrowRight') {
+    if (e.key === 'ArrowRight' && !state.penuh) {
       e.preventDefault();
       pergi(state.i + 1);
     }
-    if (e.key === 'ArrowLeft') {
+    if (e.key === 'ArrowLeft' && !state.penuh) {
       e.preventDefault();
       pergi(state.i - 1);
     }
     if (e.key === '/') {
       e.preventDefault();
+      if (state.bersih) setBersih(false);
       if (!state.sisi) setSisi(true);
+      setAlat(true);
       el.cari.focus();
+    }
+    if (e.key === 'Escape' && state.bersih) {
+      e.preventDefault();
+      setBersih(false);
+      setAlat(true);
     }
   });
 
@@ -1849,6 +2031,7 @@ window.SKRIP={"meta":{"tajuk":"Skrip Pengacara Majlis","majlis":"Majlis Anugerah
 
   SPM.alat.initSkrol({
     butang: document.getElementById('skrol'),
+    terapung: document.getElementById('skrol-toggle'),
     laju: document.getElementById('laju')
   });
 
@@ -1869,6 +2052,32 @@ window.SKRIP={"meta":{"tajuk":"Skrip Pengacara Majlis","majlis":"Majlis Anugerah
     onSimpan: SPM.store.simpanUbah,
     onPapar: papar
   });
+
+  var bPenuh = document.getElementById('penuh');
+  if (bPenuh) {
+    bPenuh.onclick = function () {
+      setPenuh(!state.penuh);
+      papar();
+      if (state.penuh) {
+        root.requestAnimationFrame(function () {
+          var t = document.getElementById('seg-' + state.i);
+          if (t) t.scrollIntoView({ block: 'start' });
+        });
+      }
+    };
+  }
+
+  var bBersih = document.getElementById('bersih');
+  if (bBersih) {
+    bBersih.onclick = function () {
+      setBersih(!state.bersih);
+      if (!state.bersih) setAlat(true);
+    };
+  }
+
+  setAlat(state.alat, false);
+  setBersih(state.bersih, false);
+  setPenuh(state.penuh, false);
 
   document.getElementById('cetak').onclick = function () {
     SPM.eksport.cetak();

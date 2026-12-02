@@ -6,8 +6,13 @@
 }
 @media print{
   body{background:#fff}
-  .atas,.hero,.alat,.sisi,.sisi-toggle,.kaki,.nav,.siapbtn,.skip{display:none}
+  .atas,.hero,.alat,.sisi,.sisi-toggle,.alat-toggle,.skrol-toggle,.kaki,.nav,.siapbtn,.skip{display:none}
   .susun{display:block;padding:0}
   #baca{font-size:14pt}
+  body.bersih #baca{max-width:none;margin:0;padding:0;font-size:14pt;line-height:1.55}
+  body.bersih .susun{max-width:none;padding:0}
   .arahan,.peralihan{break-inside:avoid}
+  .seg-penuh{break-before:page}
+  .seg-penuh:first-of-type{break-before:auto}
+  .penuh-kepala{break-after:page}
 }

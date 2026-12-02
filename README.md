@@ -11,6 +11,17 @@ Fail yang dibawa ke majlis: **`Skrip-Pengacara.html`** — satu fail, boleh dibu
 3. Tekan `/` untuk cari item atau nama.
 4. Suntingan, tanda selesai dan saiz teks disimpan dalam pelayar (localStorage).
 
+## Mod paparan
+
+Dua mod tambahan ada dalam kotak alat:
+
+- **Full Skrip** — memaparkan semua item berturut-turut tanpa butang **Sebelumnya/Seterusnya**. Klik item di senarai sisi untuk terus melompat ke bahagian itu. Alat suntingan dimatikan sementara supaya skrip tidak berubah tanpa sengaja.
+- **Clean Mode** — paparan fokus untuk pengacara majlis: tajuk atas, senarai sisi, dan pengaki disembunyikan, manakala skrip menggunakan lebar penuh halaman. Sesuai untuk iPad Pro landskap. Tekan `Esc` untuk keluar.
+
+Butang hamburger (tiga garisan) di kanan bawah membuka atau menyembunyikan kotak alat ini pada bila-bila masa. Butang bulat di atasnya pula menyembunyikan senarai item. Kedua-dua pilihan disimpan dalam pelayar.
+
+Butang terapung di kiri bawah memulakan atau menghentikan **Auto-skrol** tanpa perlu membuka kotak alat, termasuk dalam Clean Mode. Kelajuan skrol masih boleh dilaraskan melalui slider dalam kotak alat. Skrol berhenti sendiri apabila sampai ke penghujung halaman.
+
 ## Muat turun / eksport
 
 Pilih format pada menu lungsur **Muat turun**:

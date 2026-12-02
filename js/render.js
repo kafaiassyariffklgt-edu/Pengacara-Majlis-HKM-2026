@@ -116,6 +116,7 @@
   function baca(s, pilihan) {
     pilihan = pilihan || {};
     var inner = pilihan.ubah && pilihan.ubah[s.id];
+    var idIsi = pilihan.idIsi || 'isi';
 
     if (!inner) {
       inner = s.blok.filter(function (b) {
@@ -132,14 +133,14 @@
       '<span class="tag">' + esc(s.mc) + '</span>' +
       '<h2>' + esc(s.tajuk) + '</h2>' +
       '<p class="meta">' + esc(s.masa12) + ' · ' + esc(s.durasi) + '</p>' +
-      '<button class="btn siapbtn" id="siapbtn">' +
-      (pilihan.siap && pilihan.siap[s.id] ? 'Batal tanda selesai' : 'Tanda selesai') +
-      '</button></div>' +
-      '<div id="isi">' + inner + '</div>' +
-      '<div class="nav">' +
-      '<button class="seg" id="sblm"' + (pilihan.i ? '' : ' disabled') + '>Sebelumnya</button>' +
-      '<button class="btn" id="seterus"' + (pilihan.i < pilihan.jumlah - 1 ? '' : ' disabled') + '>Seterusnya &rarr;</button>' +
-      '</div>';
+      (pilihan.penuh ? '' : '<button class="btn siapbtn" id="siapbtn">' +
+        (pilihan.siap && pilihan.siap[s.id] ? 'Batal tanda selesai' : 'Tanda selesai') +
+        '</button>') + '</div>' +
+      '<div id="' + esc(idIsi) + '">' + inner + '</div>' +
+      (pilihan.penuh ? '' : '<div class="nav">' +
+        '<button class="seg" id="sblm"' + (pilihan.i ? '' : ' disabled') + '>Sebelumnya</button>' +
+        '<button class="btn" id="seterus"' + (pilihan.i < pilihan.jumlah - 1 ? '' : ' disabled') + '>Seterusnya &rarr;</button>' +
+        '</div>');
   }
 
   SPM.render = {

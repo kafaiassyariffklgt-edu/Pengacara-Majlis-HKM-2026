@@ -32,7 +32,10 @@
         z: baca('z', 1),
         siap: baca('siap', {}),
         ubah: baca('ubah', {}),
-        sisi: baca('sisi', true)
+        sisi: baca('sisi', true),
+        penuh: baca('penuh', false),
+        bersih: baca('bersih', false),
+        alat: baca('alat', true)
       };
 
       if (!Number.isInteger(state.i) || state.i < 0 || state.i >= jumlahItem) state.i = 0;
@@ -40,6 +43,9 @@
       if (!state.siap || typeof state.siap !== 'object') state.siap = {};
       if (!state.ubah || typeof state.ubah !== 'object') state.ubah = {};
       if (typeof state.sisi !== 'boolean') state.sisi = true;
+      if (typeof state.penuh !== 'boolean') state.penuh = false;
+      if (typeof state.bersih !== 'boolean') state.bersih = false;
+      if (typeof state.alat !== 'boolean') state.alat = true;
 
       this.state = state;
       return state;
@@ -63,6 +69,18 @@
 
     simpanSisi: function (buka) {
       tulis('sisi', !!buka);
+    },
+
+    simpanPenuh: function (buka) {
+      tulis('penuh', !!buka);
+    },
+
+    simpanBersih: function (buka) {
+      tulis('bersih', !!buka);
+    },
+
+    simpanAlat: function (buka) {
+      tulis('alat', !!buka);
     },
 
     buangUbah: function (id) {

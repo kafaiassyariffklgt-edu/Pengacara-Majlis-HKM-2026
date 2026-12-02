@@ -29,33 +29,60 @@
 
   function initSkrol(pilihan) {
     var butang = pilihan.butang;
+    var terapung = pilihan.terapung;
     var laju = pilihan.laju;
+    var aktif = false;
 
     function loop(ts) {
+      if (!aktif) return;
+      var el = document.scrollingElement || document.documentElement;
+      var max = el.scrollHeight - root.innerHeight;
+      if (el.scrollTop >= max - 1) {
+        setAktif(false);
+        return;
+      }
       var v = +laju.value * 12;
-      root.scrollBy(0, v * (ts - last) / 1000);
+      el.scrollTop = Math.min(max, el.scrollTop + v * (ts - last) / 1000);
       last = ts;
       raf = root.requestAnimationFrame(loop);
     }
 
-    butang.onclick = function () {
-      var on = this.getAttribute('aria-pressed') !== 'true';
-      this.setAttribute('aria-pressed', on);
-      this.textContent = on ? 'Henti skrol' : 'Auto-skrol';
-      if (on) {
+    function papar() {
+      if (butang) {
+        butang.setAttribute('aria-pressed', aktif ? 'true' : 'false');
+        butang.textContent = aktif ? 'Henti skrol' : 'Auto-skrol';
+      }
+      if (terapung) {
+        var label = aktif ? 'Hentikan auto-skrol' : 'Mulakan auto-skrol';
+        terapung.setAttribute('aria-pressed', aktif ? 'true' : 'false');
+        terapung.setAttribute('aria-label', label);
+        terapung.title = label;
+      }
+    }
+
+    function setAktif(on) {
+      aktif = !!on;
+      if (aktif) {
         last = performance.now();
         raf = root.requestAnimationFrame(loop);
       } else {
         root.cancelAnimationFrame(raf);
+        raf = null;
       }
-    };
+      papar();
+    }
+
+    function tukar() {
+      setAktif(!aktif);
+    }
+
+    if (butang) butang.onclick = tukar;
+    if (terapung) terapung.onclick = tukar;
+    papar();
 
     return {
-      henti: function () {
-        butang.setAttribute('aria-pressed', 'false');
-        butang.textContent = 'Auto-skrol';
-        root.cancelAnimationFrame(raf);
-      }
+      henti: function () { setAktif(false); },
+      set: setAktif
     };
   }
 
