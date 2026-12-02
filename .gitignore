@@ -1,0 +1,12 @@
+# Rahsia — jangan commit
+.env
+git push one touch/.env
+
+# Arkib dan artifak
+_arkib/
+*.zip
+
+# Sistem
+Thumbs.db
+desktop.ini
+node_modules/

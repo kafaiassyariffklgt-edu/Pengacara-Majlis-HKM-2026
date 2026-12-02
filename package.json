@@ -1,0 +1,10 @@
+{
+  "name": "sistem-pengacara-majlis-hkm",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Skrip Pengacara Majlis Anugerah Kecemerlangan & Graduasi Tahun 2026, KAFA Integrasi As-Syariff.",
+  "scripts": {
+    "bina": "node bina-data.mjs && node bina-satu-fail.mjs",
+    "mula": "node serve.mjs"
+  }
+}

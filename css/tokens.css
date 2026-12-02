@@ -1,0 +1,18 @@
+/* tokens.css — warna, jarak dan bayang untuk seluruh paparan.
+   Ubah nilai di sini sahaja; komponen lain akan ikut. */
+:root{
+  --bg:#f5eee0;
+  --paper:#fffdf8;
+  --ink:#17140d;
+  --muted:#5e594f;
+  --accent:#6c5ce7;
+  --mint:#b9f0e6;
+  --peach:#ffd0c4;
+  --lav:#d4cbff;
+  --red:#ff5252;
+  --sh:4px 4px 0 var(--ink);
+  --z:1;
+  --lebar:1180px;
+  --jarak:24px;
+  --jarak-susun:28px;
+}

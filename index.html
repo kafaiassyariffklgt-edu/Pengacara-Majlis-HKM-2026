@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Skrip pengacara Majlis Anugerah Kecemerlangan dan Graduasi Tahun 2026, KAFA Integrasi As-Syariff.">
+<title>Skrip Pengacara Majlis 2026</title>
+<link rel="icon" href="aset/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<!-- BINA:css -->
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/komponen.css">
+<link rel="stylesheet" href="css/cetak.css">
+<!-- /BINA:css -->
+</head>
+<body>
+<a class="skip" href="#baca">Lompat ke skrip</a>
+<header class="atas">
+  <div class="jenama"><img src="aset/logo.png" alt="" width="36" height="36"><b>KAFA Integrasi As-Syariff</b></div>
+  <div class="jam" aria-live="off"><span class="eyebrow">Jam sekarang</span> <b id="jam">--:--</b></div>
+</header>
+
+<section class="hero">
+  <p class="eyebrow" id="meta">Majlis</p>
+  <h1>Skrip pengacara, <span class="aksen">tersusun rapi.</span></h1>
+  <p class="sub">Satu skrip untuk MC1 dan MC2. Baca, tapis, suntik dan cetak tanpa log masuk.</p>
+</section>
+
+<section class="alat card" aria-label="Alat skrip">
+  <div class="kumpulan" role="group" aria-label="Tapis pengacara">
+    <button data-mc="semua" class="seg on" aria-pressed="true">Semua</button><button data-mc="MC1" class="seg" aria-pressed="false">MC1</button><button data-mc="MC2" class="seg" aria-pressed="false">MC2</button>
+  </div>
+  <label class="sw"><input type="checkbox" id="t-arahan" checked> Arahan pentas</label>
+  <label class="sw"><input type="checkbox" id="t-slaid" checked> Slaid dan cue</label>
+  <div class="kumpulan" role="group" aria-label="Saiz teks">
+    <button id="z-" class="seg" aria-label="Kecilkan teks">A−</button><span id="z-n" class="zn">100%</span><button id="z+" class="seg" aria-label="Besarkan teks">A+</button>
+  </div>
+  <div class="kumpulan">
+    <button id="skrol" class="seg" aria-pressed="false">Auto-skrol</button>
+    <input id="laju" type="range" min="1" max="10" value="3" aria-label="Kelajuan skrol">
+  </div>
+  <button id="edit" class="seg" aria-pressed="false">Sunting</button>
+  <button id="reset" class="seg">Set semula item</button>
+  <div class="kumpulan muat">
+    <select id="format" aria-label="Pilih format muat turun">
+      <option value="docx">Word (.docx)</option>
+      <option value="pdf">PDF (.pdf)</option>
+      <option value="txt">Teks (.txt)</option>
+      <option value="md">Markdown (.md)</option>
+    </select>
+    <button id="muat" class="seg">Muat turun</button>
+  </div>
+  <button id="cetak" class="seg">Cetak</button>
+</section>
+
+<div class="susun">
+  <aside class="sisi" aria-label="Senarai item">
+    <input id="cari" type="search" placeholder="Cari item atau nama" aria-label="Cari item atau nama" autocomplete="off">
+    <nav id="senarai"></nav>
+  </aside>
+  <main id="baca" tabindex="-1"></main>
+</div>
+<footer class="kaki"><span>Kekunci: anak panah kiri dan kanan tukar item, / untuk cari.</span><span id="simpan">Suntingan disimpan dalam pelayar ini.</span></footer>
+<!-- BINA:js -->
+<script src="data/skrip.js"></script>
+<script src="js/store.js"></script>
+<script src="js/render.js"></script>
+<script src="js/alat.js"></script>
+<script src="js/edit.js"></script>
+<script src="js/eksport.js"></script>
+<script src="js/app.js"></script>
+<!-- /BINA:js -->
+</body>
+</html>

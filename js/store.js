@@ -1,0 +1,68 @@
+/* store.js — simpan dan pulihkan keadaan paparan dalam localStorage.
+   Kunci lama (i, z, siap, ubah) dikekalkan supaya suntingan sedia ada tidak hilang. */
+(function (root) {
+  'use strict';
+
+  var SPM = root.SPM = root.SPM || {};
+
+  function baca(kunci, sandaran) {
+    try {
+      var nilai = root.localStorage.getItem(kunci);
+      return nilai == null ? sandaran : JSON.parse(nilai);
+    } catch (e) {
+      return sandaran;
+    }
+  }
+
+  function tulis(kunci, nilai) {
+    try {
+      root.localStorage.setItem(kunci, JSON.stringify(nilai));
+    } catch (e) {
+      /* localStorage mungkin dimatikan; paparan masih boleh digunakan. */
+    }
+  }
+
+  SPM.store = {
+    state: null,
+
+    mula: function (jumlahItem) {
+      var state = {
+        i: baca('i', 0),
+        mc: 'semua',
+        z: baca('z', 1),
+        siap: baca('siap', {}),
+        ubah: baca('ubah', {})
+      };
+
+      if (!Number.isInteger(state.i) || state.i < 0 || state.i >= jumlahItem) state.i = 0;
+      if (typeof state.z !== 'number' || !isFinite(state.z)) state.z = 1;
+      if (!state.siap || typeof state.siap !== 'object') state.siap = {};
+      if (!state.ubah || typeof state.ubah !== 'object') state.ubah = {};
+
+      this.state = state;
+      return state;
+    },
+
+    simpanIndeks: function (i) {
+      tulis('i', i);
+    },
+
+    simpanZum: function (z) {
+      tulis('z', z);
+    },
+
+    simpanSiap: function (siap) {
+      tulis('siap', siap);
+    },
+
+    simpanUbah: function (ubah) {
+      tulis('ubah', ubah);
+    },
+
+    buangUbah: function (id) {
+      if (!this.state || !this.state.ubah) return;
+      delete this.state.ubah[id];
+      this.simpanUbah(this.state.ubah);
+    }
+  };
+})(window);

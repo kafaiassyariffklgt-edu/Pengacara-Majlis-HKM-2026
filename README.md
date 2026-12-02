@@ -1,0 +1,94 @@
+# Sistem Pengacara Majlis HKM 2026
+
+Skrip pengacara untuk **Majlis Anugerah Kecemerlangan & Graduasi Tahun 2026**, KAFA Integrasi As-Syariff.
+
+Fail yang dibawa ke majlis: **`Skrip-Pengacara.html`** — satu fail, boleh dibuka terus tanpa internet (font sistem digunakan jika Google Fonts tiada).
+
+## Guna cepat
+
+1. Buka `Skrip-Pengacara.html` dengan Chrome, Edge atau Firefox.
+2. Pilih item di sebelah kiri, atau guna anak panah kiri/kanan.
+3. Tekan `/` untuk cari item atau nama.
+4. Suntingan, tanda selesai dan saiz teks disimpan dalam pelayar (localStorage).
+
+## Muat turun / eksport
+
+Pilih format pada menu lungsur **Muat turun**:
+
+| Format | Keterangan |
+|---|---|
+| **Word (.docx)** | Semua item lengkap, A4, nombor halaman `Halaman X daripada Y`, sedia untuk disunting dalam Microsoft Word. |
+| **PDF (.pdf)** | Membuka tetingkap cetak A4 yang bersih dengan nombor halaman. Pilih **Save as PDF** (atau “Simpan sebagai PDF”) dalam dialog cetak. |
+| **Teks (.txt)** | Teks penuh semua item, mudah dibaca atau dihantar melalui WhatsApp. |
+| **Markdown (.md)** | Sesuai untuk Notion, Obsidian, GitHub atau penyunting Markdown lain. |
+
+Butang **Cetak** mencetak item yang sedang dibaca sahaja. Untuk salinan penuh, gunakan **Muat turun → PDF**.
+
+Eksport DOCX dan PDF mengambil kira suntingan yang dibuat melalui butang **Sunting**.
+
+## Struktur projek
+
+```
+index.html              halaman modular untuk pembangunan
+Skrip-Pengacara.html    fail tunggal untuk majlis
+css/
+  tokens.css            warna, saiz dan jarak
+  base.css              asas dokumen dan susun atur
+  komponen.css          kad, alat, senarai dan blok skrip
+  cetak.css             gaya cetak item semasa
+js/
+  app.js                pintu masuk: navigasi, carian, keadaan
+  store.js              localStorage dan keadaan aplikasi
+  render.js             penjana HTML senarai dan bacaan
+  alat.js               zum, auto-skrol, jam, suis
+  edit.js               sunting, simpan dan set semula
+  eksport.js            DOCX, PDF, TXT dan Markdown
+data/
+  skrip.json            sumber skrip yang boleh disunting
+  skrip.js              dijana daripada skrip.json
+aset/                   logo dan favicon
+bina-data.mjs           jana data/skrip.js
+bina-satu-fail.mjs      gabungkan semuanya menjadi Skrip-Pengacara.html
+serve.mjs               pelayan ujian tempatan sahaja
+start.bat               buka pelayan + pelayar
+bina.bat                bina data + fail tunggal
+```
+
+## Sunting skrip
+
+Sunting **`data/skrip.json`**, kemudian jalankan:
+
+```bat
+bina.bat
+```
+
+atau:
+
+```bat
+node bina-data.mjs
+node bina-satu-fail.mjs
+```
+
+Jangan sunting `data/skrip.js` atau `Skrip-Pengacara.html` secara terus — kedua-duanya dijana semula.
+
+Untuk ujian modular:
+
+```bat
+start.bat
+```
+
+Kemudian buka `http://localhost:5173`. Pelayan ini tidak diperlukan untuk fail majlis.
+
+## Soal “Masa”
+
+Ciri **Masa** (jam langsung, status “Sekarang”, “Selesai” dan bar kemajuan) ialah JavaScript sebelah pelayar. Ia sudah berfungsi dalam `Skrip-Pengacara.html` dan **tidak memerlukan versi modular**. Bina semula fail tunggal hanya selepas mengubah `data/skrip.json` atau fail dalam `css/`/`js/`.
+
+## GitHub
+
+Alat push sehenti ada dalam folder `git push one touch`:
+
+1. Salin `.env.example` kepada `.env`.
+2. Isi `GITHUB_TOKEN`, `GITHUB_USER`, `GITHUB_REPO` (URL penuh repo juga diterima).
+3. Jalankan `push.bat` atau `node push.js "mesej commit"`.
+
+`.env` diabaikan oleh Git dan tidak dimasukkan ke dalam zip. Jangan kongsi token; tukar token selepas digunakan jika ia pernah terdedah.
